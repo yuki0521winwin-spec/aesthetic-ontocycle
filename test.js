@@ -140,3 +140,26 @@ test('editorial evidence preserves traceable scope and covers each philosopher w
   assert.ok(NODES.every(n=>n.status==='仮説・要原典照合'));
   assert.equal(NODES.find(n=>n.id==='unknown').v,null);
 });
+
+const F=require('./exploration');
+const flowerInput={observation:'違いを感じない',reflection:'<b>不明</b>',next:'実物でも比べる',order:'BA',readingIds:['relation','judgment']};
+test('flower exploration keeps before/after, missing observations and source references without scoring',()=>{
+ const n=F.flowerNote(flowerInput,'case-note-1',time);
+ assert.equal(n.kind,'思考実験');assert.equal(n.experience,'違いを感じない');assert.equal(n.exploration.afterReading,'<b>不明</b>');assert.equal(n.exploration.order,'BA');
+ assert.deepEqual(n.exploration.evidenceIds,['barad-2007-iv','sibley-pending']);
+ assert.equal(F.flowerNote({...flowerInput,observation:''},'n2',time).experience,'');
+ assert.throws(()=>F.flowerNote({...flowerInput,observation:'',reflection:' ',next:''},'n3',time));
+ assert.throws(()=>F.flowerNote({...flowerInput,readingIds:['fabricated']},'n4',time));
+ const E=require('./evidence').EVIDENCE_CHECKS;
+ for(const r of F.FLOWER_CASE.readings){assert.ok(NODES.some(n=>n.id===r.node));assert.ok(E.some(e=>e.id===r.evidence));assert.ok(r.counter&&r.boundary)}
+ const {importRecords}=require('./records');assert.deepEqual(importRecords(JSON.stringify({version:1,records:[n]})),[n]);
+});
+test('flower save preserves existing records, rejects corruption and does not report quota writes as success',()=>{
+ const {readRecords}=require('./records'),n=F.flowerNote(flowerInput,'n1',time),old={...n,exploration:{...n.exploration,id:'old'},extra:'preserve'};
+ let raw=JSON.stringify([old]);const storage={getItem:()=>raw,setItem:(k,v)=>raw=v};
+ const saved=F.appendFlowerNote(storage,n,readRecords);assert.deepEqual(saved[1],old);assert.equal(JSON.parse(raw).length,2);
+ assert.throws(()=>F.appendFlowerNote(storage,n,readRecords));
+ raw='[null]';assert.throws(()=>F.appendFlowerNote(storage,n,readRecords));assert.equal(raw,'[null]');
+ assert.throws(()=>F.appendFlowerNote({getItem:()=>null,setItem:()=>{throw Error('quota')}},n,readRecords),/quota/);
+ let reads=0;assert.throws(()=>F.appendFlowerNote({getItem:()=>++reads===1?'[]':JSON.stringify([old]),setItem:()=>assert.fail('must not overwrite')},n,readRecords),/別の画面/);
+});

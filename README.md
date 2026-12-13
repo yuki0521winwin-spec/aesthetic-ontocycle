@@ -9,6 +9,7 @@
 依存ライブラリなし。`index.html` をブラウザで開くか、`python3 -m http.server 8000` を実行し http://localhost:8000 を開く。
 
 ## 機能
+- 最初に「具体例から探索」：同じ花の背景比較（仮想の模式図）から、自由記述・四つの解釈・原典・反例・次の観察へ。概念空間と往復し、読む前後を分けて端末ノートに保存。
 - 24ノード、21の明示的な関係。五層モデル＋未分類の反例。
 - 23ノードの手動8次元注釈を実際のPCAで3次元に投影。回転・ズーム・選択、元空間のユークリッド距離、任意3軸、関係タイプ。
 - 茶事の自由記述、環境・時間・身体・判断・理論の分離。ローカル保存、JSON入出力。
@@ -29,7 +30,7 @@ De Giorgis & Gangemi, [Beauty and the Bit (2025)](https://contempaesthetics.org/
 
 ## GitHub Pages
 2026-12-13に初回公開を確認。リポジトリ：https://github.com/yuki0521winwin-spec/aesthetic-ontocycle
-Settings → Pages → Source で GitHub Actions を選択する。mainへのpushで `.github/workflows/pages.yml` がテストを実行し、アプリの10ファイルのみを公開する。
+Settings → Pages → Source で GitHub Actions を選択する。mainへのpushで `.github/workflows/pages.yml` がテストを実行し、アプリの12ファイルのみを公開する。
 対話再構成 `docs/CONVERSATION.md`、作業引き継ぎ、研究ノート出力はGit対象外。公開リポジトリにはコードと公開用研究資料を含める。
 
 ## 記録の保護
@@ -43,3 +44,5 @@ Settings → Pages → Source で GitHub Actions を選択する。mainへのpus
 
 ## 版・頁の照合進捗
 ダントー第1章1–3頁、バラッド2007年書籍139–141頁をスキャンで部分照合。久松は英訳OCRの版表示と候補頁、シブリーは原論文書誌と二次資料による候補頁まで。画像未確認・日本語版未照合・刷未確定を公開画面でも区別する。詳細は [照合記録](docs/PRIMARY-PAGE-CHECKS-2026-12-13.md)。
+
+探索の仕様・先行研究の採用範囲・限界は [FLOWER-EXPLORATION.md](docs/FLOWER-EXPLORATION.md)。探索ノートは「茶事の記録」のJSONに含まれ、原典注釈の研究データv2とは別です。未保存の下書きは再読込で失われます。
