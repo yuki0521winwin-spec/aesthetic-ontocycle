@@ -163,3 +163,32 @@ test('flower save preserves existing records, rejects corruption and does not re
  assert.throws(()=>F.appendFlowerNote({getItem:()=>null,setItem:()=>{throw Error('quota')}},n,readRecords),/quota/);
  let reads=0;assert.throws(()=>F.appendFlowerNote({getItem:()=>++reads===1?'[]':JSON.stringify([old]),setItem:()=>assert.fail('must not overwrite')},n,readRecords),/別の画面/);
 });
+
+const Q=require('./fourfold');
+test('fourfold separates ontology from judgments and exports typed synthetic encounters',()=>{
+ const E=require('./evidence').EVIDENCE_CHECKS;
+ assert.deepEqual(Q.FOURFOLD.tensions.map(t=>[t.id,t.from,t.to]),[['time','SO','SQ'],['space','RO','SQ'],['essence','RO','RQ'],['eidos','SO','RQ']]);
+ for(const c of Q.FOURFOLD.cases){
+  const g=Q.validateTeaGraph(JSON.parse(JSON.stringify(Q.teaGraph(c.id))));
+  assert.equal(g.nodes.filter(n=>n.type==='Encounter').length,2);
+  assert.equal(g.nodes.filter(n=>n.type==='ObjectReference').length,1);
+  assert.ok(g.nodes.every(n=>n.provenance==='authored-synthetic'));
+  assert.ok(g.sourceIds.every(id=>E.some(e=>e.id===id)));
+  assert.ok(g.claims.every(c=>c.status==='interpretive-hypothesis'&&c.sourceIds.every(id=>g.sourceIds.includes(id))));
+  assert.equal(g.nodes.find(n=>n.type==='IdentityHypothesis').epistemicStatus,'hypothesis');
+  assert.ok(c.counter&&c.ontology&&c.identity);
+ }
+ assert.equal(Q.teaGraph('tea').nodes[0].objecthood,'hypothesis');
+ assert.equal(Q.teaGraph('tea').edges.find(e=>e.type==='judges').to,'tea-fourfold:tea:appearance1');
+ assert.throws(()=>Q.teaGraph('unknown'));
+});
+test('ontology validation rejects broken references, category errors and erased context',()=>{
+ let g=Q.teaGraph('bowl');g.edges[0].to='missing';assert.throws(()=>Q.validateTeaGraph(g));
+ g=Q.teaGraph('bowl');g.edges[0].type='judges';assert.throws(()=>Q.validateTeaGraph(g));
+ g=Q.teaGraph('bowl');g.nodes.find(n=>n.type==='QualityDescription').pole='RQ';assert.throws(()=>Q.validateTeaGraph(g));
+ g=Q.teaGraph('bowl');g.nodes.find(n=>n.type==='IdentityHypothesis').epistemicStatus='measured';assert.throws(()=>Q.validateTeaGraph(g));
+ g=Q.teaGraph('bowl');g.edges=g.edges.filter(e=>e.type!=='inEncounter');assert.throws(()=>Q.validateTeaGraph(g));
+ g=Q.teaGraph('bowl');g.nodes.find(n=>n.type==='Judgment').counterexample='';assert.throws(()=>Q.validateTeaGraph(g));
+ g=Q.teaGraph('bowl');g.nodes[0].pole='RO';assert.throws(()=>Q.validateTeaGraph(g));
+ g=Q.teaGraph('bowl');g.nodes.push(g.nodes[0]);assert.throws(()=>Q.validateTeaGraph(g));
+});

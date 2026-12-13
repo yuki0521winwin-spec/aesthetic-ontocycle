@@ -1,5 +1,37 @@
 // Public editorial checks, separate from participant notes and self-reported verification.
 const EVIDENCE_CHECKS = [
+{
+  "id": "harman-fourfold-2010",
+  "nodes": [
+    "ha"
+  ],
+  "title": "ハーマン：四項と四つの緊張（2010）",
+  "status": "著者論文のHTML本文を部分照合",
+  "edition": "Graham Harman, Time, Space, Essence, and Eidos: A New Theory of Causation, Cosmos and History 6(1), 2010, pp. 1–17（論文全体の書誌頁）",
+  "locator": "HTML第4節 A Quadruple Cosmology、末尾の四項と緊張の議論。該当印刷頁は未照合。",
+  "url": "https://cosmosandhistory.org/index.php/journal/article/view/133",
+  "finding": "対象／性質と実在／現れを区別し、SO–SQ＝時間、RO–SQ＝空間、RO–RQ＝本質、SO–RQ＝エイドスという対応を確認。本文はintentional objectという語も用いる。",
+  "limit": "2011年The Quadruple Objectの特定版・頁、2019年Art and Objects本文は未照合。茶の三事例と型定義は本プロジェクトの仮説。理論の真実性や美的効果は未実証。",
+  "rights": "本文は再配布せず独自要約とリンクのみ。",
+  "checkedAt": "2026-12-13",
+  "reviewer": "Codexによる編集上の照合（独立専門家ではない）"
+},
+{
+  "id": "taxier-2020",
+  "nodes": [
+    "ha"
+  ],
+  "title": "Taxier：対象指向の美的解釈への内部批判",
+  "status": "二次研究のHTML要旨・導入を確認",
+  "edition": "Eric Taxier, Two Ambiguities in Object-Oriented Aesthetic Interpretation, Open Philosophy, 2020, DOI 10.1515/opphil-2020-0139",
+  "locator": "Abstractおよび1 Introduction。該当印刷頁は未照合。",
+  "url": "https://www.degruyterbrill.com/document/doi/10.1515/opphil-2020-0139/html",
+  "finding": "allureのRO–SQへの位置付けを紹介し、SO–SQの美的解釈などに曖昧さを指摘する。四項を置くだけで美の分類が一義的に決まるわけではない。",
+  "limit": "ハーマン原著の引用箇所は二次資料経由。原著照合済みとして扱わない。茶の美への応用は独自の検討。",
+  "rights": "長文引用・本文の再配布なし。",
+  "checkedAt": "2026-12-13",
+  "reviewer": "Codexによる編集上の照合（独立専門家ではない）"
+},
   {
     "id": "okakura-iv",
     "nodes": [

@@ -30,7 +30,7 @@ De Giorgis & Gangemi, [Beauty and the Bit (2025)](https://contempaesthetics.org/
 
 ## GitHub Pages
 2026-12-13に初回公開を確認。リポジトリ：https://github.com/yuki0521winwin-spec/aesthetic-ontocycle
-Settings → Pages → Source で GitHub Actions を選択する。mainへのpushで `.github/workflows/pages.yml` がテストを実行し、アプリの12ファイルのみを公開する。
+Settings → Pages → Source で GitHub Actions を選択する。mainへのpushで `.github/workflows/pages.yml` がテストを実行し、アプリの14ファイルのみを公開する。
 対話再構成 `docs/CONVERSATION.md`、作業引き継ぎ、研究ノート出力はGit対象外。公開リポジトリにはコードと公開用研究資料を含める。
 
 ## 記録の保護
@@ -46,3 +46,7 @@ Settings → Pages → Source で GitHub Actions を選択する。mainへのpus
 ダントー第1章1–3頁、バラッド2007年書籍139–141頁をスキャンで部分照合。久松は英訳OCRの版表示と候補頁、シブリーは原論文書誌と二次資料による候補頁まで。画像未確認・日本語版未照合・刷未確定を公開画面でも区別する。詳細は [照合記録](docs/PRIMARY-PAGE-CHECKS-2026-12-13.md)。
 
 探索の仕様・先行研究の採用範囲・限界は [FLOWER-EXPLORATION.md](docs/FLOWER-EXPLORATION.md)。探索ノートは「茶事の記録」のJSONに含まれ、原典注釈の研究データv2とは別です。未保存の下書きは再読込で失われます。
+
+## ver.2：茶の美と四方対象
+茶碗・花・一服の仮想事例から、実在的対象／性質と感覚的対象／性質を区別。対象参照・出会い・現れ・性質・判断・同一性の仮説を型付き関係で確認し、公開例のJSONを出力できます。研究視点の第2案であり、既存ノートや研究データの形式変更ではありません。
+原典確認範囲、存在論と美的判断の区別、敵対的レビューは [TEA-FOURFOLD-v2.md](docs/TEA-FOURFOLD-v2.md)。実在的性質を測定済みとする機能や、美の自動認定はありません。
