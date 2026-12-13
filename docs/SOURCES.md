@@ -23,3 +23,5 @@
 
 ## 2026-12-13の照合更新
 先行対話の取得失敗は履歴として保持する。今回の確認済み・部分確認・未確認は [SOURCE-VERIFICATION-2026-12-13.md](SOURCE-VERIFICATION-2026-12-13.md) を参照。AIstheticsの公開候補取得・ライセンス未確認・直接非互換の検査結果は [AISTHETICS-COMPATIBILITY.md](AISTHETICS-COMPATIBILITY.md)。原典全文の網羅的照合は未完。
+
+追加の版・頁・確認方法と未確認範囲は [PRIMARY-PAGE-CHECKS-2026-12-13.md](PRIMARY-PAGE-CHECKS-2026-12-13.md)。ダントーとバラッドは指定頁の画像、久松は英訳OCR、シブリーは書誌・候補頁を確認した。いずれも全文照合ではない。
