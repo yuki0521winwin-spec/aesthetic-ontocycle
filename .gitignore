@@ -1,0 +1,11 @@
+.DS_Store
+.env*
+node_modules/
+ontocycle-records*.json
+ontocycle-recovery*.txt
+private/
+docs/CONVERSATION.md
+STATE.md
+HUMAN.md
+log.jsonl
+_site/
