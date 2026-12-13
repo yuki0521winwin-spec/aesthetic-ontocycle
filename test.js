@@ -126,3 +126,17 @@ test('storage migration leaves original intact and detects stale or failed saves
   data.set('ontocycle-research-v2','[null]');assert.throws(()=>R.load(storage,nodeIds));
   assert.equal(data.get('ontocycle-annotations-v1'),old);
 });
+
+test('editorial evidence preserves traceable scope and covers each philosopher without changing node status',()=>{
+  const {EVIDENCE_CHECKS}=require('./evidence');
+  const seen=new Set();
+  for(const r of EVIDENCE_CHECKS){
+    assert.ok(!seen.has(r.id));seen.add(r.id);
+    for(const field of ['edition','locator','finding','limit','rights','checkedAt','reviewer','status'])assert.ok(typeof r[field]==='string'&&r[field].trim());
+    assert.equal(new URL(r.url).protocol,'https:');
+    assert.ok(r.nodes.length&&r.nodes.every(id=>NODES.some(n=>n.id===id)));
+  }
+  for(const id of ['ok','hi','ya','de','da','si','ha','ba'])assert.ok(EVIDENCE_CHECKS.some(r=>r.nodes.includes(id)));
+  assert.ok(NODES.every(n=>n.status==='仮説・要原典照合'));
+  assert.equal(NODES.find(n=>n.id==='unknown').v,null);
+});

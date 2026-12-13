@@ -20,3 +20,6 @@
 - [UNESCO: Göbekli Tepe](https://whc.unesco.org/en/list/1572/)。儀礼と農耕の因果仮説は未確定。
 
 出典データに最低限含める項目：source_id, author, title, edition, year, locator, excerpt_or_paraphrase, language, URL, verification_status, rights, annotator, interpretation_date。
+
+## 2026-12-13の照合更新
+先行対話の取得失敗は履歴として保持する。今回の確認済み・部分確認・未確認は [SOURCE-VERIFICATION-2026-12-13.md](SOURCE-VERIFICATION-2026-12-13.md) を参照。AIstheticsの公開候補取得・ライセンス未確認・直接非互換の検査結果は [AISTHETICS-COMPATIBILITY.md](AISTHETICS-COMPATIBILITY.md)。原典全文の網羅的照合は未完。

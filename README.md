@@ -22,14 +22,14 @@
 `data.js` の8軸は、知覚・身体・時間・制作・文脈・宗教・関係・規範への関連度を0〜3で記した作成者の暫定注釈。0はこの注釈で強調しないことを意味し、思想家が否定するという意味ではない。美的価値のスコアではない。未分類はnullとしPCAに入れない。概念の種類が混在するので距離の意味は限定的。PCAは中心化した共分散行列の反復固有ベクトル計算による近似で、可視化上の近接は哲学的な合意を保証しない。関係線は独立した解釈仮説であり、因果や歴史的影響の証明ではない。
 
 ## AIstheticsとの関係
-De Giorgis & Gangemi, [Beauty and the Bit (2025)](https://contempaesthetics.org/2025/07/14/beauty-and-the-bit-ai-driven-philosophical-aesthetics/) の原典・オントロジー・知識グラフ・解釈の区別に着想を得た独立実装。元リポジトリは取得できず、公式オントロジーの互換性・再現性は未確認。LLM埋め込み・専門家による注釈・原典ページ照合は未実施。原典の版・頁・引用・注釈者・異論を記録する機能はあるが、実際の原典照合と評価者の独立性の確認は今後の研究課題。実体験を仮想事例と分け、参加同意を得て匿名化する。ブラウザ保存は暗号化された研究データ保管庫ではない。実際の参加者情報を公開しない。
+De Giorgis & Gangemi, [Beauty and the Bit (2025)](https://contempaesthetics.org/2025/07/14/beauty-and-the-bit-ai-driven-philosophical-aesthetics/) の原典・オントロジー・知識グラフ・解釈の区別に着想を得た独立実装。公開候補リポジトリの固定版を取得してTurtle 24件を構文検証した。匿名版との同一性・再利用ライセンスは未確認で、直接互換ではない。詳細は `docs/AISTHETICS-COMPATIBILITY.md`。天心・柳・ハーマンの電子本文を部分照合し、デューイの公開抜粋と区別して記録した（`docs/SOURCE-VERIFICATION-2026-12-13.md`）。印刷本の頁照合・LLM再現・専門家による独立検証は未完。原典の版・頁・引用・注釈者・異論を記録する機能はあるが、照合範囲の拡大と評価者の独立性の確認は今後の研究課題。実体験を仮想事例と分け、参加同意を得て匿名化する。ブラウザ保存は暗号化された研究データ保管庫ではない。実際の参加者情報を公開しない。
 
 ## テスト
 `node --test test.js`
 
 ## GitHub Pages
 2026-12-13に初回公開を確認。リポジトリ：https://github.com/yuki0521winwin-spec/aesthetic-ontocycle
-Settings → Pages → Source で GitHub Actions を選択する。mainへのpushで `.github/workflows/pages.yml` がテストを実行し、アプリの8ファイルのみを公開する。
+Settings → Pages → Source で GitHub Actions を選択する。mainへのpushで `.github/workflows/pages.yml` がテストを実行し、アプリの10ファイルのみを公開する。
 対話再構成 `docs/CONVERSATION.md`、作業引き継ぎ、研究ノート出力はGit対象外。公開リポジトリにはコードと公開用研究資料を含める。
 
 ## 記録の保護

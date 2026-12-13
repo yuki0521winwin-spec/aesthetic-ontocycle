@@ -1,0 +1,157 @@
+{
+  "revision": "6bf3b772a0d75d5f2f3e41c039c6daeae91668c0",
+  "parser": "rdflib 7.1.4",
+  "trackedFiles": 71,
+  "licenseFileCandidates": [],
+  "scope": "Turtle syntax only; no inference, external imports, or reproduction of LLM pipeline",
+  "files": [
+    {
+      "path": "AIsthetics/aisthetics-core.ttl",
+      "sha256": "b29e83d9abd7c7be5bccd56604676c82e64a383a16f9b0c49b5afb22c606afc3",
+      "status": "parsed",
+      "triples": 138,
+      "classes": 8,
+      "objectProperties": 9,
+      "datatypeProperties": 5,
+      "imports": []
+    },
+    {
+      "path": "AIsthetics/danto-ch1/danto-ch1-claude.ttl",
+      "sha256": "74ac6562842ba63cb1e77e0c576eadd1b41764d9e5e4f6a19ac4f28652d39113",
+      "status": "parsed",
+      "triples": 109
+    },
+    {
+      "path": "AIsthetics/danto-ch1/danto-ch1-harmonized.ttl",
+      "sha256": "0d706755732a7d5c37bdaddbc94214255c4e2b6b82eb935eb7be5dbdc63ef047",
+      "status": "parsed",
+      "triples": 226
+    },
+    {
+      "path": "AIsthetics/danto-ch1/danto-ch1.ttl",
+      "sha256": "c592f83d247acbd01037bf26159c47c7f974edaae7f80b026b8de0db9a17ffbc",
+      "status": "parsed",
+      "triples": 226
+    },
+    {
+      "path": "AIsthetics/danto-ch2/danto-ch2-claude.ttl",
+      "sha256": "8d9bf778c8c048bf3e51fc1af1bbaadb7c89ba8222fb31547a316a80a4d3a225",
+      "status": "parsed",
+      "triples": 94
+    },
+    {
+      "path": "AIsthetics/danto-ch2/danto-ch2-harmonized.ttl",
+      "sha256": "4a6a723be81fc3de1cd552ef491743d67769e0768376963b960779201f978f6a",
+      "status": "parsed",
+      "triples": 1088
+    },
+    {
+      "path": "AIsthetics/danto-ch2/danto-ch2.ttl",
+      "sha256": "2bfe5837664e7b77fbaf87773d9d97048fdb08515529ec0bce499647a215dfcb",
+      "status": "parsed",
+      "triples": 1067
+    },
+    {
+      "path": "AIsthetics/dewey-ch3/dewey-ch3-claude.ttl",
+      "sha256": "309ff17243ce803473b85da63276ff8b5d43e68bebf7419fbd486b65a594fda8",
+      "status": "parsed",
+      "triples": 81
+    },
+    {
+      "path": "AIsthetics/dewey-ch3/dewey-ch3-harmonized.ttl",
+      "sha256": "3754dd4f1231c18ffd82c5be32edbf2e708b2c895da75cb1332dc8d334d67797",
+      "status": "parsed",
+      "triples": 243
+    },
+    {
+      "path": "AIsthetics/dewey-ch3/dewey-ch3.ttl",
+      "sha256": "06d4e5063d0444dc6af2828ce2e905966706a2db2f0b5e278c7ef620b227d187",
+      "status": "parsed",
+      "triples": 296
+    },
+    {
+      "path": "AIsthetics/dewey-ch4/dewey-ch4-claude.ttl",
+      "sha256": "707aa156ef0aa157ae3b9a39a30ade57260ed7d3c1c0965229f66452dd0b0a92",
+      "status": "parsed",
+      "triples": 105
+    },
+    {
+      "path": "AIsthetics/dewey-ch4/dewey-ch4-harmonized.ttl",
+      "sha256": "395005df50f507bf05b802c572c6dfd57e4c89451d2c4a8e8782a19756fc6d8d",
+      "status": "parsed",
+      "triples": 209
+    },
+    {
+      "path": "AIsthetics/dewey-ch4/dewey-ch4.ttl",
+      "sha256": "95a59b09805a77d6416c975d99bd12817daef97dca3c8ba7bff3e6aa070d61c5",
+      "status": "parsed",
+      "triples": 153
+    },
+    {
+      "path": "AIsthetics/dewey-ch5/dewey-ch5-claude.ttl",
+      "sha256": "1d5a3e7ed9a972f4b19dd1dcd6ba122fd3af76bba611de4ba0202274c8569848",
+      "status": "parsed",
+      "triples": 93
+    },
+    {
+      "path": "AIsthetics/dewey-ch5/dewey-ch5-harmonized.ttl",
+      "sha256": "4ed541bf6a11b7c9dcb2f876ff9d9259f9abf7fa59a00ebc292aed87c37907a5",
+      "status": "parsed",
+      "triples": 346
+    },
+    {
+      "path": "AIsthetics/dewey-ch5/dewey-ch5.ttl",
+      "sha256": "412a1d3d0b4e77eca3f4f9fadd01f1158414e045336c4e6495b67b1346eee328",
+      "status": "parsed",
+      "triples": 206
+    },
+    {
+      "path": "AIsthetics/sibley-ch1/sibley-ch1-claude.ttl",
+      "sha256": "b064441e8ebf786f81fe1becb39977769e14c4662a3b4b3b24a948ae67d05b1c",
+      "status": "parsed",
+      "triples": 87
+    },
+    {
+      "path": "AIsthetics/sibley-ch1/sibley-ch1-harmonized.ttl",
+      "sha256": "faed78913d9ab584c2c771051458da7a8f9048d3080028eaa85ab77caa5b9412",
+      "status": "parsed",
+      "triples": 180
+    },
+    {
+      "path": "AIsthetics/sibley-ch1/sibley-ch1.ttl",
+      "sha256": "b6f437ec13c9e91c75dfa27b4478623d9654649a04fb38edd252b61e4d6bfaba",
+      "status": "parsed",
+      "triples": 270
+    },
+    {
+      "path": "AIsthetics/sibley-ch3/sibley-ch3-claude.ttl",
+      "sha256": "ef5c123540a6b35827132dff9d42700f1d3ae236560d18af82588113bf595d49",
+      "status": "parsed",
+      "triples": 79
+    },
+    {
+      "path": "AIsthetics/sibley-ch3/sibley-ch3-harmonized.ttl",
+      "sha256": "cc715aa90099c0b863b63339df1efeb576eae6669a97a565331791f7d02eb387",
+      "status": "parsed",
+      "triples": 199
+    },
+    {
+      "path": "AIsthetics/sibley-ch3/sibley-ch3.ttl",
+      "sha256": "16045fee0da6ac14aae66c8c854e13a6056ca329694210841505cd13ac9c0c37",
+      "status": "parsed",
+      "triples": 355
+    },
+    {
+      "path": "AIsthetics/sibley-ch5/sibley-ch5-harmonized.ttl",
+      "sha256": "e4ec386ad78e2d21c1e7e4cfd3191a20903b196b0982ab8cf7e3f59aa2f731c3",
+      "status": "parsed",
+      "triples": 332
+    },
+    {
+      "path": "AIsthetics/sibley-ch5/sibley-ch5.ttl",
+      "sha256": "71368b16b76fc6fbc0da2c64a00e334ee4a71e3ada46dc6f978d0d7b5b38e622",
+      "status": "parsed",
+      "triples": 384
+    }
+  ]
+}
