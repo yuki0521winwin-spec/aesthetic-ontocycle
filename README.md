@@ -3,6 +3,8 @@
 
 **美を計算可能にすることを目的としない。計算機によって、美を発見する可能性を拡張する。**
 
+公開サイト：https://yuki0521winwin-spec.github.io/aesthetic-ontocycle/
+
 ## 起動
 依存ライブラリなし。`index.html` をブラウザで開くか、`python3 -m http.server 8000` を実行し http://localhost:8000 を開く。
 
@@ -12,6 +14,7 @@
 - 茶事の自由記述、環境・時間・身体・判断・理論の分離。ローカル保存、JSON入出力。
 - 四つの実験計画と反証上の限界。
 - 原典参照候補、解釈と実測の区別。
+- v0.2プレビュー：原典注釈、版・箇所・権利状況、反例、注釈者、確認状況、改訂前の履歴保持、専用JSON入出力。
 
 ## データの位置づけ
 `data.js` の8軸は、知覚・身体・時間・制作・文脈・宗教・関係・規範への関連度を0〜3で記した作成者の暫定注釈。0はこの注釈で強調しないことを意味し、思想家が否定するという意味ではない。美的価値のスコアではない。未分類はnullとしPCAに入れない。概念の種類が混在するので距離の意味は限定的。PCAは中心化した共分散行列の反復固有ベクトル計算による近似で、可視化上の近接は哲学的な合意を保証しない。関係線は独立した解釈仮説であり、因果や歴史的影響の証明ではない。
@@ -23,13 +26,15 @@ De Giorgis & Gangemi, [Beauty and the Bit (2025)](https://contempaesthetics.org/
 `node --test test.js`
 
 ## GitHub Pages
-公開準備済み、未デプロイ。認証済みのGitHubアカウントで同名リポジトリの有無を確認し、既存内容を上書きせず接続する。
-Settings → Pages → Source で GitHub Actions を選択する。mainへのpushで `.github/workflows/pages.yml` がテストを実行し、アプリの6ファイルのみを公開する。
+2026-12-13に初回公開を確認。リポジトリ：https://github.com/yuki0521winwin-spec/aesthetic-ontocycle
+Settings → Pages → Source で GitHub Actions を選択する。mainへのpushで `.github/workflows/pages.yml` がテストを実行し、アプリの8ファイルのみを公開する。
 対話再構成 `docs/CONVERSATION.md`、作業引き継ぎ、研究ノート出力はGit対象外。公開リポジトリにはコードと公開用研究資料を含める。
 
 ## 記録の保護
 従来のversion 1 JSONを維持。保存データが破損している場合は上書きを停止し、復旧用の原文出力を提供する。復旧用ファイルにも個人情報が含まれる可能性があるため公開しない。
 ローカル保存は研究用の安全な保管基盤ではない。公開URLへ移動してもlocalhostの記録は自動転送されない。
+
+原典注釈の仕様と限界は `docs/ANNOTATIONS.md` を参照。グラフの手動8軸は注釈の追加で変更されません。
 
 ## Codexへの引き継ぎ
 `AGENTS.md` と `docs/` の研究文脈を参照してください。会話記録は逐語録ではなく研究上の要約です。

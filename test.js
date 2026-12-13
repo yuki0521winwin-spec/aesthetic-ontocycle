@@ -17,3 +17,27 @@ test('import rejects unsupported versions and malformed entries',()=>{
   for(const obj of [null,{}, {version:2,records:[note]}, {version:1,records:[note,null]}])
     assert.throws(()=>importRecords(JSON.stringify(obj)));
 });
+const {ANNOTATION_FIELDS,validateAnnotation,validateAnnotations,appendAnnotation}=require('./annotations');
+const draft={...Object.fromEntries(ANNOTATION_FIELDS.map(k=>[k,''])),node:'ok',kind:'仮説',claim:'空虚は退屈にもなりうる。',annotator:'検証用',verification:'未照合'};
+test('unknown provenance stays empty and is not claimed as verified',()=>{
+  assert.equal(validateAnnotation(draft,['ok']).locator,'');
+  assert.throws(()=>validateAnnotation({...draft,verification:'原典照合済み'},['ok']));
+  assert.throws(()=>validateAnnotation({...draft,kind:'原典の短い引用'},['ok']));
+  assert.throws(()=>validateAnnotation({...draft,url:'javascript:alert(1)'},['ok']));
+  assert.throws(()=>validateAnnotation({...draft,node:'missing'},['ok']));
+});
+test('revisions preserve prior interpretations and counterexamples',()=>{
+  const first=appendAnnotation([],draft,['ok'],'a','2026-12-13T00:00:00Z');
+  const second=appendAnnotation(first,{...draft,claim:'条件に依存する。',counterexample:'不安を感じる仮想例'},['ok'],'b','2026-12-13T01:00:00Z','a');
+  assert.equal(first.length,1);assert.equal(second.length,2);
+  assert.equal(second[0].claim,draft.claim);assert.equal(second[1].supersedes,'a');
+  assert.deepEqual(validateAnnotations(JSON.parse(JSON.stringify(second)),['ok']),second);
+});
+test('broken annotation history is rejected atomically',()=>{
+  const first=appendAnnotation([],draft,['ok'],'a','2026-12-13T00:00:00Z');
+  assert.throws(()=>appendAnnotation(first,draft,['ok'],'a','2026-12-13T00:00:00Z'));
+  assert.throws(()=>appendAnnotation(first,draft,['ok'],'b','invalid','a'));
+  assert.throws(()=>appendAnnotation(first,draft,['ok'],'b','2026-12-13T00:00:00Z','missing'));
+  assert.throws(()=>validateAnnotations([null],['ok']));
+  assert.equal(first.length,1);
+});

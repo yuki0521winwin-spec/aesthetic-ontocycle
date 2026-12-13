@@ -9,3 +9,5 @@ STATE.md
 HUMAN.md
 log.jsonl
 _site/
+ontocycle-annotations*.json
+ontocycle-annotations*.txt
