@@ -175,7 +175,7 @@ test('fourfold separates ontology from judgments and exports typed synthetic enc
   assert.ok(g.nodes.every(n=>n.provenance==='authored-synthetic'));
   assert.ok(g.sourceIds.every(id=>E.some(e=>e.id===id)));
   assert.ok(g.claims.every(c=>c.status==='interpretive-hypothesis'&&c.sourceIds.every(id=>g.sourceIds.includes(id))));
-  assert.equal(g.nodes.find(n=>n.type==='IdentityHypothesis').epistemicStatus,'hypothesis');
+  assert.equal(g.nodes.find(n=>n.type==='EssentialityQuestion').epistemicStatus,'open-question');
   assert.ok(c.counter&&c.ontology&&c.identity);
  }
  assert.equal(Q.teaGraph('tea').nodes[0].objecthood,'hypothesis');
@@ -186,9 +186,23 @@ test('ontology validation rejects broken references, category errors and erased 
  let g=Q.teaGraph('bowl');g.edges[0].to='missing';assert.throws(()=>Q.validateTeaGraph(g));
  g=Q.teaGraph('bowl');g.edges[0].type='judges';assert.throws(()=>Q.validateTeaGraph(g));
  g=Q.teaGraph('bowl');g.nodes.find(n=>n.type==='QualityDescription').pole='RQ';assert.throws(()=>Q.validateTeaGraph(g));
- g=Q.teaGraph('bowl');g.nodes.find(n=>n.type==='IdentityHypothesis').epistemicStatus='measured';assert.throws(()=>Q.validateTeaGraph(g));
+ g=Q.teaGraph('bowl');g.nodes.find(n=>n.type==='EssentialityQuestion').epistemicStatus='measured';assert.throws(()=>Q.validateTeaGraph(g));
  g=Q.teaGraph('bowl');g.edges=g.edges.filter(e=>e.type!=='inEncounter');assert.throws(()=>Q.validateTeaGraph(g));
  g=Q.teaGraph('bowl');g.nodes.find(n=>n.type==='Judgment').counterexample='';assert.throws(()=>Q.validateTeaGraph(g));
  g=Q.teaGraph('bowl');g.nodes[0].pole='RO';assert.throws(()=>Q.validateTeaGraph(g));
  g=Q.teaGraph('bowl');g.nodes.push(g.nodes[0]);assert.throws(()=>Q.validateTeaGraph(g));
+});
+
+test('revision 2 does not identify individual persistence or beauty with RQ',()=>{
+ for(const c of Q.FOURFOLD.cases){
+  const g=Q.teaGraph(c.id);assert.equal(g.schemaVersion,2);
+  const i=g.nodes.find(n=>n.type==='IdentityHypothesis'),e=g.nodes.find(n=>n.type==='EssentialityQuestion'),j=g.nodes.find(n=>n.type==='Judgment');
+  assert.equal(i.pole,undefined);assert.equal(i.theoreticalPole,undefined);assert.equal(j.pole,undefined);assert.equal(e.theoreticalPole,'RQ');
+  assert.ok(g.review.identityAndBeauty&&g.review.beholderParticipation);assert.equal(g.review.status,'interpretive-hypothesis');
+  i.pole='RQ';assert.throws(()=>Q.validateTeaGraph(g));
+ }
+ const g=Q.teaGraph('bowl');g.edges=g.edges.filter(e=>e.type!=='questionsEssentiality');assert.throws(()=>Q.validateTeaGraph(g));
+ assert.throws(()=>Q.validateTeaGraph({...Q.teaGraph('bowl'),schemaVersion:1}));
+ const checks=require('./evidence').EVIDENCE_CHECKS;
+ for(const id of ['harman-quadruple-edition-audit','harman-art-edition-audit'])assert.match(checks.find(e=>e.id===id).status,/未照合/);
 });

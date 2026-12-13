@@ -1,6 +1,54 @@
 // Public editorial checks, separate from participant notes and self-reported verification.
 const EVIDENCE_CHECKS = [
 {
+  "id": "harman-quadruple-edition-audit",
+  "nodes": [
+    "ha"
+  ],
+  "title": "四方対象：英語版・日本語版と候補頁",
+  "status": "版の書誌を確認／原典の該当頁は未照合",
+  "edition": "The Quadruple Object, Zero Books, 2011, ISBN 9781846947001。日本語：四方対象、岡嶋隆佑監訳、山下智弘・鈴木優花・石井雅巳訳、人文書院、2017、ISBN 9784409030943。",
+  "locator": "英語版49–50、100–101、111–113頁などが二次資料の参照候補。日本語版の対応頁は未特定。",
+  "url": "https://www.collectiveinkbooks.com/zer0-books/our-books/quadruple-object-the",
+  "finding": "出版社の英語版書誌と、版元ドットコムの日本語版書誌を確認。原著の版と邦訳の版を別に扱う。",
+  "limit": "本文PDFリンクは取得できず、頁画像も未確認。候補頁を原典照合済みにしない。各命題の候補頁と確認経路はdocs/HARMAN-PRIMARY-REVIEW-2026-12-13.md。",
+  "rights": "書誌・短い独自記録のみ。原典の再配布なし。",
+  "checkedAt": "2026-12-13",
+  "reviewer": "Codexによる編集上の調査（独立専門家ではない）"
+},
+{
+  "id": "harman-art-edition-audit",
+  "nodes": [
+    "ha"
+  ],
+  "title": "Art and Objects：RQ・美・版年の照合状況",
+  "status": "書誌・公開抜粋・検索索引・二次参照を確認／原典頁画像は未照合",
+  "edition": "Art and Objects, Polity。ハードカバーISBN 9781509512676、ペーパーバック9781509512683。販売情報2019年、CiNii書誌2020年。刊記の索引断片も2020年だが画像未確認。",
+  "locator": "23–24頁候補：PDF検索索引（24は本文頁の表示あり、23は未確定）。34頁：Taxier 2020注6。39・91・178頁：同注11–13。",
+  "url": "https://www.wiley.com/en-us/art-and-objects-p-9781509512676",
+  "finding": "公開Preliminary Note抜粋は美をRO–SQの緊張として述べる。検索索引の24頁断片はSO–RQを認知的理解と区別している。RQを美の隠れた成分とする根拠にはならない。",
+  "limit": "原著全体・該当頁画像・特定の刷は未確認。2019/2020を異なる版と即断しない。検索断片は仮確認に留め、前後文脈と頁付を原本で再確認する。",
+  "rights": "長文引用・原典ファイルの再配布なし。書誌と独自要約のみ。",
+  "checkedAt": "2026-12-13",
+  "reviewer": "Codexによる編集上の調査（独立専門家ではない）"
+},
+{
+  "id": "howdyshell-2020",
+  "nodes": [
+    "ha"
+  ],
+  "title": "Howdyshell：本質論の未決定性への批判",
+  "status": "二次研究HTML要旨・第1節を確認",
+  "edition": "Stanford Howdyshell, The Essences of Objects: Explicating a Theory of Essence in Object-Oriented Ontology, Open Philosophy 3(1), 2020, 1–10, DOI 10.1515/opphil-2020-0001。",
+  "locator": "要旨・第1節。論文全体の書誌頁は1–10、該当印刷頁画像は未確認。",
+  "url": "https://www.degruyterbrill.com/document/doi/10.1515/opphil-2020-0001/html",
+  "finding": "何が本質的で何が非本質的かを区別する問題を指摘し、独自の補完案を提示する。",
+  "limit": "補完案をハーマン自身の確定した定義としない。RQを個体追跡の条件へ直結させないための批判として参照。",
+  "rights": "独自要約とリンクのみ。",
+  "checkedAt": "2026-12-13",
+  "reviewer": "Codexによる編集上の調査（独立専門家ではない）"
+},
+{
   "id": "harman-fourfold-2010",
   "nodes": [
     "ha"
@@ -22,12 +70,12 @@ const EVIDENCE_CHECKS = [
     "ha"
   ],
   "title": "Taxier：対象指向の美的解釈への内部批判",
-  "status": "二次研究のHTML要旨・導入を確認",
+  "status": "二次研究のHTML要旨・導入・第2節・第6節・結論と注を確認",
   "edition": "Eric Taxier, Two Ambiguities in Object-Oriented Aesthetic Interpretation, Open Philosophy, 2020, DOI 10.1515/opphil-2020-0139",
-  "locator": "Abstractおよび1 Introduction。該当印刷頁は未照合。",
+  "locator": "HTML本文と注。599–603頁候補は本文転記の頁標識による。論文頁画像は未照合。",
   "url": "https://www.degruyterbrill.com/document/doi/10.1515/opphil-2020-0139/html",
   "finding": "allureのRO–SQへの位置付けを紹介し、SO–SQの美的解釈などに曖昧さを指摘する。四項を置くだけで美の分類が一義的に決まるわけではない。",
-  "limit": "ハーマン原著の引用箇所は二次資料経由。原著照合済みとして扱わない。茶の美への応用は独自の検討。",
+  "limit": "原著34頁（美）、39・91・178頁（SO–SQの位置付け）は二次資料の注による候補。鑑賞者の関与と、経験の内側／存在論の外側の区別を参照するが、茶への適用は独自仮説。原著照合済みとはしない。",
   "rights": "長文引用・本文の再配布なし。",
   "checkedAt": "2026-12-13",
   "reviewer": "Codexによる編集上の照合（独立専門家ではない）"
