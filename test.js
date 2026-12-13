@@ -41,3 +41,88 @@ test('broken annotation history is rejected atomically',()=>{
   assert.throws(()=>validateAnnotations([null],['ok']));
   assert.equal(first.length,1);
 });
+const R=require('./research');
+const nodeIds=NODES.map(n=>n.id), time='2026-12-13T04:00:00Z';
+const source={id:'s1',createdAt:time,author:'架空の著者',title:'検証用の仮想原典',edition:'仮想版',url:'',rights:'検証用'};
+const relation={id:'r1',createdAt:time,supersedes:null,from:'ok',to:'de',type:'類比',evidence:'仮想例での比較根拠',sourceId:'s1',locator:'仮想の箇所',annotator:'A',confidence:'暫定',counterexample:'同一思想ではない',basedOn:''};
+function researchFixture(){let db=R.append(R.empty(),'sources',source,nodeIds);return R.append(db,'relations',relation,nodeIds)}
+function assessment(id,annotator,position,targetId='r1',supersedes=null){return {id,createdAt:time,supersedes,targetId,annotator,position,reason:'検証用の理由'}}
+test('v1 migration preserves notes, unknown fields, missing source and export compatibility',()=>{
+  const a={...draft,id:'old',createdAt:time,supersedes:null,custom:'追加属性'};
+  const b={...a,id:'old2',author:'著者',title:'書名',edition:'',locator:'未確認の箇所'};
+  const migrated=R.migrate([a,b],nodeIds);
+  assert.equal(migrated.annotations[0].sourceId,null);
+  assert.equal(migrated.sources.length,1);assert.equal(migrated.sources[0].edition,'');
+  assert.equal(migrated.annotations[1].sourceId,'legacy-source:old2');
+  assert.deepEqual(R.legacyExport(migrated).annotations,[a,b]);
+  assert.deepEqual(R.merge(migrated,R.migrate([a,b],nodeIds),nodeIds),migrated);
+  assert.deepEqual(R.parse(JSON.stringify(R.legacyExport(migrated)),nodeIds),migrated);
+});
+test('source IDs link annotations and relations without merging similar titles',()=>{
+  let db=researchFixture();db=R.append(db,'sources',{...source,id:'s2',edition:'別版'},nodeIds);
+  const a={...draft,...source,id:'a1',node:'ok',sourceId:'s1',createdAt:time,supersedes:null,locator:'仮想箇所'};
+  db=R.append(db,'annotations',a,nodeIds);
+  assert.equal(db.annotations[0].sourceId,db.relations[0].sourceId);
+  assert.equal(db.sources.length,2);
+  assert.throws(()=>R.append(db,'annotations',{...a,id:'a2',sourceId:'s2'},nodeIds));
+  assert.throws(()=>R.append(db,'relations',{...relation,id:'r2',sourceId:'missing'},nodeIds));
+});
+test('relation revisions preserve direction, author, evidence and old types',()=>{
+  const before=researchFixture();
+  const after=R.append(before,'relations',{...relation,id:'r2',supersedes:'r1',type:'対立',evidence:'異論の根拠'},nodeIds);
+  assert.equal(before.relations.length,1);assert.equal(after.relations[0].type,'類比');
+  assert.deepEqual(R.tips(after.relations).map(r=>r.type),['対立']);
+  for(const changed of [{from:'de'},{annotator:'B'},{evidence:''},{type:'美の点数'},{supersedes:'missing'}])
+    assert.throws(()=>R.append(before,'relations',{...relation,id:'r2',supersedes:'r1',...changed},nodeIds));
+});
+test('unverified relations cannot silently become evidenced facts',()=>{
+  const before=researchFixture();
+  assert.throws(()=>R.append(before,'relations',{...relation,id:'r2',confidence:'根拠確認済み',sourceId:null},nodeIds));
+  assert.throws(()=>R.append(before,'relations',{...relation,id:'r2',confidence:'根拠確認済み',locator:''},nodeIds));
+  assert.throws(()=>R.append(before,'sources',{...source,id:'s2',url:'https://user:password@example.org'},nodeIds));
+});
+test('comparison separates explicit disagreement, missing assessments and same person',()=>{
+  let db=researchFixture();db=R.append(db,'assessments',assessment('j1','A','支持'),nodeIds);
+  assert.equal(R.compare(db,'r1','A','B').result,'未評価を含む');
+  db=R.append(db,'assessments',assessment('j2','B','異論'),nodeIds);
+  assert.equal(R.compare(db,'r1','A','B').result,'判断区分が不一致');
+  assert.equal(R.compare(db,'r1','A','A').result,'異なる注釈者を選択');
+  assert.equal(R.compare(db,'another-version','A','B').left.length,0);
+});
+test('comparison counts revision tips and exposes unresolved branches',()=>{
+  let db=researchFixture();
+  for(const a of [assessment('j1','A','支持'),assessment('j2','B','異論'),assessment('j3','B','支持','r1','j2')])db=R.append(db,'assessments',a,nodeIds);
+  assert.equal(R.compare(db,'r1','A','B').result,'判断区分が一致');
+  assert.equal(R.compare(db,'r1','A','B').right.length,1);
+  db=R.append(db,'assessments',assessment('j4','B','判断保留','r1','j2'),nodeIds);
+  assert.equal(R.compare(db,'r1','A','B').result,'改訂が分岐・判断が複数');
+  assert.equal(db.assessments.length,4);
+});
+test('assessments cannot change target or identity during a revision',()=>{
+  let db=researchFixture();db=R.append(db,'assessments',assessment('j1','A','支持'),nodeIds);
+  assert.throws(()=>R.append(db,'assessments',assessment('j2','B','異論','r1','j1'),nodeIds));
+  assert.throws(()=>R.append(db,'assessments',assessment('j2','A','異論','missing'),nodeIds));
+});
+test('v2 round trip, idempotent merge and conflicting IDs fail without mutation',()=>{
+  const db=researchFixture(),snapshot=JSON.stringify(db);
+  const incoming=R.parse(snapshot,nodeIds);
+  assert.deepEqual(R.merge(db,incoming,nodeIds),db);
+  incoming.relations[0].type='対立';assert.throws(()=>R.merge(db,incoming,nodeIds));
+  assert.equal(JSON.stringify(db),snapshot);
+  const reversed=Object.fromEntries(Object.entries(db).reverse());assert.deepEqual(R.merge(db,reversed,nodeIds),db);
+});
+test('storage migration leaves original intact and detects stale or failed saves',()=>{
+  const old=JSON.stringify([{...draft,id:'old',createdAt:time,supersedes:null}]);
+  const data=new Map([['ontocycle-annotations-v1',old]]);
+  const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
+  const loaded=R.load(storage,nodeIds);assert.equal(loaded.migrated,true);
+  const raw=R.save(storage,loaded.db,loaded.raw,nodeIds);
+  assert.equal(data.get('ontocycle-annotations-v1'),old);
+  assert.deepEqual(R.load(storage,nodeIds).db,loaded.db);
+  data.set('ontocycle-research-v2',JSON.stringify(researchFixture()));
+  assert.throws(()=>R.save(storage,loaded.db,raw,nodeIds));
+  const failing={getItem:()=>null,setItem:()=>{throw Error('quota')}};
+  assert.throws(()=>R.save(failing,researchFixture(),null,nodeIds));
+  data.set('ontocycle-research-v2','[null]');assert.throws(()=>R.load(storage,nodeIds));
+  assert.equal(data.get('ontocycle-annotations-v1'),old);
+});

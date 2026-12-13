@@ -11,3 +11,5 @@ log.jsonl
 _site/
 ontocycle-annotations*.json
 ontocycle-annotations*.txt
+ontocycle-research*.json
+ontocycle-research*.txt
